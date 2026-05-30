@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h1>{{ event.name }} Teams</h1>
+  <div class="team-card-list">
+    {% for team_number, rows in assignments | groupby("team_number") %}
+      <div class="team-card">
+        <div class="team-card-head">
+          <h2>Team {{ team_number }}</h2>
+          <div class="score-pill">Total capacity {{ rows[0].capacity_total }}</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Drinking Capacity</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in rows %}
+                <tr>
+                  <td>{{ row.player_name or "Unassigned" }}</td>
+                  <td>{{ row.drinking_capacity if row.drinking_capacity is not none else "" }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

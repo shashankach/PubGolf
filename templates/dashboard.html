@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h1>Welcome, {{ player.display_name or player.preload_name }}</h1>
+  <p>
+    Team {{ player.team_number }} — {{ player.team_name }}
+  </p>
+</section>
+
+<section class="card">
+  <h2>Your Scorecard</h2>
+  <div class="hole-list">
+    {% for hole in holes %}
+      <div class="hole-card">
+        <div class="hole-head">
+          <div>
+            <strong>Hole {{ hole.hole_number }} — {{ hole.bar_name }}</strong>
+            <div class="muted">Par {{ hole.par }} · {{ hole.drink_rule }}</div>
+            <div class="muted">
+              {% if hole.water_hazard %}Water hazard{% endif %}
+              {% if hole.water_hazard and hole.bunker_hazard %} · {% endif %}
+              {% if hole.bunker_hazard %}Bunker hazard{% endif %}
+            </div>
+          </div>
+          <div class="score-pill">{% if hole.submitted_at %}Submitted{% else %}Not submitted{% endif %}</div>
+        </div>
+        {% if hole.submitted_at %}
+          <form class="inline-form submitted-form">
+            <label>
+              <span>Sips</span>
+              <input type="number" value="{{ hole.sips }}" disabled />
+            </label>
+            <label>
+              <span>Penalty strokes</span>
+              <input type="number" value="{{ hole.penalty_strokes }}" disabled />
+            </label>
+            <label class="notes">
+              <span>Notes</span>
+              <input type="text" value="{{ hole.notes or '' }}" disabled />
+            </label>
+            <div class="submitted-score">
+              <strong>Score {{ hole.final_score | golf_score }}</strong>
+              <span>Locked</span>
+            </div>
+          </form>
+        {% else %}
+          <form method="post" action="{{ url_for('submit_score', hole_id=hole.id) }}" class="inline-form">
+            <label>
+              <span>Sips</span>
+              <input type="number" name="sips" min="1" value="" required />
+            </label>
+            <label>
+              <span>Penalty strokes</span>
+              <input type="number" name="penalty_strokes" min="0" value="0" />
+            </label>
+            <label class="notes">
+              <span>Notes</span>
+              <input type="text" name="notes" value="" placeholder="Optional" />
+            </label>
+            <button type="submit" class="button small">Save</button>
+          </form>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="grid two">
+  <div class="card">
+    <h2>Joined Players</h2>
+    <table>
+      <thead>
+        <tr><th>Player</th><th>Team</th></tr>
+      </thead>
+      <tbody>
+        {% for row in players %}
+          <tr>
+            <td>{{ row.player_name }}</td>
+            <td>{{ row.team_number }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Team Leaderboard</h2>
+    <table>
+      <thead>
+        <tr><th>Rank</th><th>Team</th><th>Players</th><th>Score</th><th>Holes</th></tr>
+      </thead>
+      <tbody>
+        {% for row in team_board %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ row.team_number }}</td>
+            <td>{{ row.joined_players }}</td>
+            <td>{{ row.total_score | golf_score }}</td>
+            <td>{{ row.holes_completed }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

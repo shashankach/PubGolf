@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card narrow">
+  <h1>Join {{ event.name }}</h1>
+  <p>Enter your assigned team number and your name.</p>
+  <form method="post" class="form-stack">
+    <label>
+      <span>Name</span>
+      <input type="text" name="display_name" placeholder="Your name" required />
+    </label>
+    <label>
+      <span>Team Number</span>
+      <input type="number" name="team_number" min="1" placeholder="e.g. 2" required />
+    </label>
+    <button type="submit" class="button">Join Event</button>
+  </form>
+
+  <hr />
+  <h3>Team Numbers</h3>
+  <div class="grid two">
+    {% for team in teams %}
+      <div class="subcard">Team {{ team.team_number }} — {{ team.team_name }}</div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

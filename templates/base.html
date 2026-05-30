@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ title or "Pub Golf MVP" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="{{ url_for('index') }}">⛳ Pub Golf MVP</a>
+      <nav>
+        <a href="{{ url_for('dashboard') }}">Score Entry</a>
+        <a href="{{ url_for('teams') }}">Teams</a>
+        <a href="{{ url_for('rules') }}">Rules</a>
+        <a href="{{ url_for('leaderboard') }}">Leaderboard</a>
+        {% if not session.get("player_id") %}
+          <a href="{{ url_for('join') }}">Join</a>
+        {% endif %}
+        <a href="{{ url_for('logout') }}">Leave Session</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-stack">
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

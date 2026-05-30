@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h1>{{ event.name }} Leaderboard</h1>
+</section>
+
+<section class="grid two">
+  <div class="card">
+    <h2>Joined Players</h2>
+    <table>
+      <thead>
+        <tr><th>Player</th><th>Team</th></tr>
+      </thead>
+      <tbody>
+        {% for row in players %}
+          <tr>
+            <td>{{ row.player_name }}</td>
+            <td>{{ row.team_number }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Teams</h2>
+    <table>
+      <thead>
+        <tr><th>Rank</th><th>Team</th><th>Players</th><th>Score</th><th>Holes</th></tr>
+      </thead>
+      <tbody>
+        {% for row in team_board %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ row.team_number }}</td>
+            <td>{{ row.joined_players }}</td>
+            <td>{{ row.total_score | golf_score }}</td>
+            <td>{{ row.holes_completed }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero card">
+  <h1>{{ event.name if event else 'Pub Golf' }}</h1>
+  <p>A lightweight local MVP for joining a team, entering scores, and tracking the leaderboard.</p>
+  <div class="button-row">
+    <a class="button" href="{{ url_for('join') }}">Join Event</a>
+    <a class="button secondary" href="{{ url_for('teams') }}">View Teams</a>
+    <a class="button secondary" href="{{ url_for('leaderboard') }}">View Leaderboard</a>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Available Teams</h2>
+  {% if teams %}
+    <div class="grid two">
+      {% for team in teams %}
+        <div class="subcard">
+          <strong>Team {{ team.team_number }}</strong>
+          <div>{{ team.team_name }}</div>
+          <div class="muted">Capacity total: {{ team.capacity_total }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No teams yet. Run <code>python seed.py</code>.</p>
+  {% endif %}
+</section>
+{% endblock %}
