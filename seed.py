@@ -10,20 +10,33 @@ DB_PATH = BASE_DIR / "pub_golf.db"
 CSV_PATH = BASE_DIR / "data" / "players_input.csv"
 
 EVENT_NAME = "Pub Golf Test Night"
-TARGET_TEAM_SIZE = 3
+TARGET_TEAM_SIZE = 2
 HOLE_COUNT = 9
 
+# DEMO_HOLES = [
+#     (1, "The Red Lion", 3, "Pint of beer (4-6% ABV)", 0, 0),
+#     (2, "The Fox & Crown", 2, "Double shot", 0, 1),
+#     (3, "The King's Arms", 3, "Pint of cider", 1, 0),
+#     (4, "The White Hart", 4, "Strong pint (6-8% ABV)", 0, 0),
+#     (5, "The Bell", 5, "Par five challenge: pint + double shot", 0, 1),
+#     (6, "The Stag", 2, "Bottle of beer", 1, 0),
+#     (7, "The Plough", 3, "Pint of lager", 0, 0),
+#     (8, "The Rose", 2, "Single shot & mixer", 0, 0),
+#     (9, "The Swan", 4, "Strong cider / ale", 0, 0),
+# ]
+
 DEMO_HOLES = [
-    (1, "The Red Lion", 3, "Pint of beer (4-6% ABV)", 0, 0),
-    (2, "The Fox & Crown", 2, "Double shot", 0, 1),
-    (3, "The King's Arms", 3, "Pint of cider", 1, 0),
-    (4, "The White Hart", 4, "Strong pint (6-8% ABV)", 0, 0),
-    (5, "The Bell", 5, "Par five challenge: pint + double shot", 0, 1),
-    (6, "The Stag", 2, "Bottle of beer", 1, 0),
-    (7, "The Plough", 3, "Pint of lager", 0, 0),
-    (8, "The Rose", 2, "Single shot & mixer", 0, 0),
-    (9, "The Swan", 4, "Strong cider / ale", 0, 0),
+    (1, "Down the Hatch", 3, "Pint of draft lager (cheap-draft house special)", 0, 0),
+    (2, "The Four Faced Liar", 3, "Pint of Guinness", 0, 0),
+    (3, "Johnny's Bar", 2, "Shot of well tequila (cash only)", 0, 1),
+    (4, "Dear Strangers", 3, "Signature cocktail (the 'Angie')", 0, 0),
+    (5, "Serpentine", 3, "Signature cocktail (the 'Serpentini' dirty martini)", 0, 0),
+    (6, "Wilfie & Nell", 5, "Par five challenge: pint of Guinness + shot of Jameson", 0, 1),
+    (7, "The Spaniard", 3, "Whiskey cocktail (Penicillin) or neat dram", 0, 0),
+    (8, "WXOU Bar", 4, "Pint — strong ale (cash only)", 0, 0),
+    (9, "Le Dive", 2, "Glass of natural wine or the Le Dive Martini", 0, 0),
 ]
+
 
 
 def load_players(csv_path: Path):
